@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Palette Token System */
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #EFECE6;
+  --bg-surface: #FCFAF6;
+  --bg-card: #F4F0EA;
+  
+  --text-primary: #121312;
+  --text-secondary: #615E59;
+  --text-muted: #8C877E;
+
+  --border-light: rgba(18, 19, 18, 0.08);
+  --border-medium: rgba(18, 19, 18, 0.16);
+
+  --brand-green: #0E3B2E;
+  --brand-green-hover: #082920;
+  --brand-green-light: #E4ECE8;
+  --brand-green-muted: rgba(14, 59, 46, 0.08);
+
+  --font-serif: var(--font-serif-custom), 'Playfair Display', Georgia, serif;
+  --font-sans: var(--font-sans-custom), 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@theme {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-card: var(--bg-card);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border-light: var(--border-light);
+  --color-border-medium: var(--border-medium);
+
+  --color-horizon-green: var(--brand-green);
+  --color-horizon-green-hover: var(--brand-green-hover);
+  --color-horizon-green-light: var(--brand-green-light);
+  --color-horizon-green-muted: var(--brand-green-muted);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+/* Base Editorial Page Styles */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Editorial Dotted Texture */
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(18, 19, 18, 0.06) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.bg-editorial-dots-dense {
+  background-image: radial-gradient(rgba(18, 19, 18, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Focus States for Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Selection Color */
+::selection {
+  background-color: var(--brand-green);
+  color: #FAF8F5;
+}
+
+/* Thin Editorial Divider */
+.border-editorial {
+  border-color: var(--border-light);
+}
+
+/* Editorial Button Utilities */
+.btn-editorial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  background-color: var(--brand-green);
+  color: #FAF8F5;
+  border: 1px solid var(--brand-green);
+  border-radius: 2px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-editorial-primary:hover {
+  background-color: var(--brand-green-hover);
+  border-color: var(--brand-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14, 59, 46, 0.15);
+}
+
+.btn-editorial-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: 2px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-editorial-secondary:hover {
+  background-color: var(--bg-card);
+  border-color: var(--text-primary);
+  transform: translateY(-1px);
+}
